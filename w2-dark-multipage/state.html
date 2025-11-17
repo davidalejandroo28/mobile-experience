@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>W‑2 — State & Local</title>
+<link rel="stylesheet" href="styles.css"/>
+<script defer src="app.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded',()=>{
+    const d=read(); state.value=d.state||''; stateWages.value=d.stateWages||''; localTax.value=d.localTax||'';
+  });
+  function onNext(){
+    const ok1 = !!state.value; const ok2 = numOk(stateWages.value); const ok3 = numOk(localTax.value);
+    showErr('e7', ok1); showErr('e8', ok2); showErr('e9', ok3);
+    if(ok1 && ok2 && ok3){ write({state:state.value, stateWages:stateWages.value.trim(), localTax:localTax.value.trim()}); next('state.html'); }
+  }
+</script>
+</head><body>
+<div class="app">
+  <header><div class="logo"></div><h1>State & Local</h1></header>
+  <div class="stepper"><div class="dot active"></div><div class="dot active"></div><div class="dot active"></div><div class="dot active"></div><div class="dot active"></div><div class="dot"></div></div>
+  <main class="card stack">
+    <div class="row">
+      <div class="col field"><label for="state">State</label>
+        <select id="state" required>
+          <option value="" disabled selected>Choose…</option>
+          <option>AL</option><option>AK</option><option>AZ</option><option>AR</option><option>CA</option>
+          <option>CO</option><option>CT</option><option>DE</option><option>FL</option><option>GA</option>
+          <option>HI</option><option>ID</option><option>IL</option><option>IN</option><option>IA</option>
+          <option>KS</option><option>KY</option><option>LA</option><option>ME</option><option>MD</option>
+          <option>MA</option><option>MI</option><option>MN</option><option>MS</option><option>MO</option>
+          <option>MT</option><option>NE</option><option>NV</option><option>NH</option><option>NJ</option>
+          <option>NM</option><option>NY</option><option>NC</option><option>ND</option><option>OH</option>
+          <option>OK</option><option>OR</option><option>PA</option><option>RI</option><option>SC</option>
+          <option>SD</option><option>TN</option><option>TX</option><option>UT</option><option>VT</option>
+          <option>VA</option><option>WA</option><option>WV</option><option>WI</option><option>WY</option>
+        </select>
+      </div>
+      <div class="col field"><label for="stateWages">State Wages</label><input id="stateWages" inputmode="decimal" placeholder="0.00" required/></div>
+    </div>
+    <div class="field"><label for="localTax">Local Tax</label><input id="localTax" inputmode="decimal" placeholder="0.00" required/></div>
+    <p class="error" id="e7" hidden>Please select a state.</p>
+    <p class="error" id="e8" hidden>Enter state wages (number).</p>
+    <p class="error" id="e9" hidden>Enter local tax (number).</p>
+    <div class="actions"><button class="btn ghost" onclick="prev('state.html')">Back</button><button class="btn primary" onclick="onNext()">Review</button></div>
+  </main>
+</div>
+</body></html>

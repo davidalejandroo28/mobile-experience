@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>W‑2 — Employee</title>
+<link rel="stylesheet" href="styles.css"/>
+<script defer src="app.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded',()=>{
+    const data = read();
+    fullName.value = data.fullName||'';
+    ssn.value = data.ssn||'';
+  });
+  function onNext(){
+    const ok1 = fullName.value.trim().length>1;
+    const ok2 = /^\d{3}-?\d{2}-?\d{4}$/.test(ssn.value.trim());
+    showErr('e1', ok1); showErr('e2', ok2);
+    if(ok1 && ok2){ write({fullName:fullName.value.trim(), ssn:ssn.value.trim()}); next('employee.html'); }
+  }
+</script>
+</head><body>
+<div class="app">
+  <header><div class="logo"></div><h1>Employee Information</h1></header>
+  <div class="stepper">
+    <div class="dot active"></div><div class="dot active"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+  </div>
+  <main class="card stack">
+    <div class="field"><label for="fullName">Full Name</label><input id="fullName" autocomplete="name" required aria-required="true" /></div>
+    <p class="error" id="e1" hidden>Please enter your full name.</p>
+    <div class="field"><label for="ssn">SSN</label><input id="ssn" inputmode="numeric" placeholder="123-45-6789" required aria-required="true" /></div>
+    <p class="error" id="e2" hidden>Enter a valid SSN (9 digits).</p>
+    <div class="actions"><button class="btn ghost" onclick="prev('employee.html')">Back</button><button class="btn primary" onclick="onNext()">Next</button></div>
+  </main>
+</div>
+</body></html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>W‑2 — Income</title>
+<link rel="stylesheet" href="styles.css"/>
+<script defer src="app.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded',()=>{
+    const d=read(); wages.value=d.wages||''; withheld.value=d.withheld||'';
+  });
+  function onNext(){
+    const ok1 = numOk(wages.value); const ok2 = numOk(withheld.value);
+    showErr('e5', ok1); showErr('e6', ok2);
+    if(ok1 && ok2){ write({wages:wages.value.trim(), withheld:withheld.value.trim()}); next('income.html'); }
+  }
+</script>
+</head><body>
+<div class="app">
+  <header><div class="logo"></div><h1>Income</h1></header>
+  <div class="stepper"><div class="dot active"></div><div class="dot active"></div><div class="dot active"></div><div class="dot active"></div><div class="dot"></div><div class="dot"></div></div>
+  <main class="card stack">
+    <div class="row">
+      <div class="col field"><label for="wages">Wages</label><input id="wages" inputmode="decimal" placeholder="0.00" required/></div>
+      <div class="col field"><label for="withheld">Federal Tax Withheld</label><input id="withheld" inputmode="decimal" placeholder="0.00" required/></div>
+    </div>
+    <p class="error" id="e5" hidden>Enter wages (number).</p>
+    <p class="error" id="e6" hidden>Enter amount withheld (number).</p>
+    <div class="actions"><button class="btn ghost" onclick="prev('income.html')">Back</button><button class="btn primary" onclick="onNext()">Next</button></div>
+  </main>
+</div>
+</body></html>

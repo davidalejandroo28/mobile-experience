@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>W‑2 — Employer</title>
+<link rel="stylesheet" href="styles.css"/>
+<script defer src="app.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded',()=>{
+    const d = read(); employer.value=d.employer||''; ein.value=d.ein||'';
+  });
+  function onNext(){
+    const ok1 = employer.value.trim().length>1;
+    const ok2 = /^\d{2}-?\d{7}$/.test(ein.value.trim());
+    showErr('e3', ok1); showErr('e4', ok2);
+    if(ok1 && ok2){ write({employer:employer.value.trim(), ein:ein.value.trim()}); next('employer.html'); }
+  }
+</script>
+</head><body>
+<div class="app">
+  <header><div class="logo"></div><h1>Employer Information</h1></header>
+  <div class="stepper"><div class="dot active"></div><div class="dot active"></div><div class="dot active"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+  <main class="card stack">
+    <div class="field"><label for="employer">Employer Name</label><input id="employer" autocomplete="organization" required /></div>
+    <p class="error" id="e3" hidden>Please enter your employer name.</p>
+    <div class="field"><label for="ein">EIN</label><input id="ein" inputmode="numeric" placeholder="12-3456789" required /></div>
+    <p class="error" id="e4" hidden>Enter a valid EIN.</p>
+    <div class="actions"><button class="btn ghost" onclick="prev('employer.html')">Back</button><button class="btn primary" onclick="onNext()">Next</button></div>
+  </main>
+</div>
+</body></html>

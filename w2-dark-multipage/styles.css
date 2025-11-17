@@ -1,0 +1,24 @@
+:root{--bg:#121212;--card:#1c1c1c;--muted:#2a2a2a;--text:#fff;--sub:#cfcfcf;--accent:#00bfa5;--accent2:#14e6cc;--danger:#ff6b6b;--focus:#9be7e0;--radius:16px;--gap:14px;--shadow:0 10px 24px rgba(0,0,0,.35)}
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;line-height:1.35}
+.app{max-width:420px;margin:0 auto;padding:20px;display:flex;flex-direction:column;min-height:100%}
+header{display:flex;align-items:center;gap:10px;margin:8px 0 16px}
+.logo{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 0 0 3px rgba(0,191,165,.15)}
+h1{font-size:20px;margin:0}
+.card{background:var(--card);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.muted{color:var(--sub)}.stack{display:flex;flex-direction:column;gap:var(--gap)}.row{display:flex;gap:var(--gap)}.row>.col{flex:1}
+label{display:block;margin-bottom:6px;color:var(--sub);font-size:.93rem}
+input,select{width:100%;padding:12px 14px;border:1px solid var(--muted);border-radius:12px;background:#161616;color:var(--text)}
+input:focus,select:focus{outline:2px solid var(--focus);border-color:transparent}
+.btn{appearance:none;border:0;border-radius:14px;padding:12px 14px;font-weight:600}
+.btn.primary{background:var(--accent);color:#001513}.btn.ghost{background:#1a1a1a;color:var(--text);border:1px solid var(--muted)}.btn.full{width:100%}
+.actions{display:flex;gap:var(--gap);margin-top:6px}
+.stepper{display:flex;justify-content:space-between;gap:6px;margin:10px 0 18px}
+.dot{height:8px;flex:1;border-radius:999px;background:#2b2b2b}
+.dot.active{background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.error{color:var(--danger);font-size:.9rem;margin-top:4px}
+.review{background:#141414;border:1px solid var(--muted);border-radius:12px}
+.review dl{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 12px 6px;margin:0}
+.review dt{color:var(--sub)}.review dd{margin:0;font-weight:600}
+footer{margin-top:auto;color:#9a9a9a;font-size:.9rem}
+.hint{font-size:.88rem;color:#bdbdbd}
+nav a{color:var(--sub);text-decoration:none}
